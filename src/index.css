@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  .font-brand {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-stylish {
+    font-family: 'Syne', 'Unbounded', 'Outfit', sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  .font-unbounded {
+    font-family: 'Unbounded', 'Syne', sans-serif;
+  }
+}
+
+/* Stylish Brand Shimmer and Glow Effects */
+.brand-stylish-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 30%, #f43f5e 70%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(244, 63, 94, 0.25);
+}
+
+.brand-stylish-aurora {
+  background: linear-gradient(120deg, #ffffff 0%, #ffd6e0 25%, #fb7185 50%, #c084fc 75%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating Reaction Animation */
+@keyframes floatUpAndFade {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(var(--float-x, 0px), -60px, 0) scale(1.3) rotate(var(--float-rotate, 10deg));
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate3d(calc(var(--float-x, 0px) * 1.5), -240px, 0) scale(1.1) rotate(calc(var(--float-rotate, 10deg) * -1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--float-x, 0px) * 2), -420px, 0) scale(0.8) rotate(var(--float-rotate, 15deg));
+  }
+}
+
+@keyframes reactionPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(20px);
+  }
+  50% {
+    transform: scale(1.2) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatUpAndFade 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-reaction-pop {
+  animation: reactionPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Video & Photo Filter Presets */
+.filter-normal {
+  filter: none;
+}
+
+.filter-clarendon {
+  filter: contrast(1.2) saturate(1.25) brightness(1.05);
+}
+
+.filter-vintage-vhs {
+  filter: contrast(1.15) brightness(0.95) saturate(1.3) sepia(0.2);
+}
+
+.filter-cyberpunk {
+  filter: hue-rotate(190deg) contrast(1.4) saturate(1.6) brightness(1.1);
+}
+
+.filter-golden-hour {
+  filter: sepia(0.35) saturate(1.45) contrast(1.1) brightness(1.05) hue-rotate(-15deg);
+}
+
+.filter-noir-cinema {
+  filter: grayscale(1) contrast(1.6) brightness(0.85);
+}
+
+.filter-glitch {
+  filter: contrast(1.5) saturate(2) hue-rotate(90deg);
+}
+
+.filter-warm-pastel {
+  filter: brightness(1.1) saturate(1.2) contrast(0.9) sepia(0.15);
+}
+
+.filter-duotone-rose {
+  filter: grayscale(0.8) sepia(0.4) saturate(2.5) hue-rotate(290deg) contrast(1.2);
+}
+
+.filter-emerald-dream {
+  filter: hue-rotate(60deg) saturate(1.4) contrast(1.15);
+}
+
+.filter-faded-film {
+  filter: contrast(0.85) brightness(1.15) saturate(0.8) sepia(0.18);
+}
+
+.filter-midnight-blue {
+  filter: contrast(1.3) brightness(0.8) saturate(1.5) hue-rotate(150deg);
+}
+
+/* Scanlines overlay effect for VHS filter */
+.vhs-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.05),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.05)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Vignette overlay */
+.vignette-overlay {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Stories Ring Animation */
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+

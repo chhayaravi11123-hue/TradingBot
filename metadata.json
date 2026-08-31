@@ -1,0 +1,6 @@
+{
+  "name": "Zevto",
+  "description": "Next-generation photo sharing, video filters studio, reels, and direct messaging social network.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
